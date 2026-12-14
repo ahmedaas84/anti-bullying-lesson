@@ -1,0 +1,2021 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حصة تفاعلية: معًا ضد التنمر | إعداد الأخصائية النفسية سارة العدوية</title>
+
+  <!-- خطوط عربية نظيفة وفخمة من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons & Tailwind CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #050811;
+      --bg-deep: #091020;
+      --surface: rgba(12, 19, 34, 0.76);
+      --surface-elevated: rgba(17, 26, 46, 0.86);
+      --surface-subtle: rgba(255, 255, 255, 0.035);
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --border-glow: rgba(45, 212, 191, 0.38);
+
+      --ink: #f1f5f9;
+      --ink-strong: #ffffff;
+      --muted: #94a3b8;
+      --muted-soft: #cbd5e1;
+
+      --teal: #2dd4bf;
+      --teal-solid: #14b8a6;
+      --teal-dark: #0d9488;
+      --teal-soft: rgba(45, 212, 191, 0.12);
+
+      --gold: #f5c76b;
+      --gold-soft: rgba(245, 199, 107, 0.12);
+
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.13);
+
+      --coral: #fb7185;
+      --coral-soft: rgba(251, 113, 133, 0.13);
+
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.12);
+
+      --base-font-size: 19px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-size: var(--base-font-size, 19px);
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      background-color: var(--bg-obsidian);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg-obsidian);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .editorial-serif {
+      font-family: "Amiri", "Cairo", serif;
+    }
+
+    /* خلفية Canvas التفاعلية المتحركة */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* طبقة تدرج جوي خفيف تعمّق الطابع التحريري الداكن */
+    .ambient-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 75% 55% at 85% 8%, rgba(20, 184, 166, 0.10), transparent 60%),
+        radial-gradient(ellipse 65% 50% at 12% 22%, rgba(139, 92, 246, 0.10), transparent 62%),
+        radial-gradient(ellipse 70% 45% at 50% 95%, rgba(245, 199, 107, 0.06), transparent 60%);
+    }
+
+    button, .choice, .step-button, .pledge, .fold-toggle {
+      font-family: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 3px;
+    }
+
+    button:active, .choice:active, .step-button:active, .pledge:active {
+      transform: scale(0.985);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .lesson-wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: auto;
+      padding: 1.75rem 1.1rem 3rem;
+    }
+
+    /* بطاقات الواجهة الداكنة الفخمة (Dark Editorial Glass) */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(14, 22, 40, 0.86), rgba(9, 14, 27, 0.82));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.65), rgba(245, 199, 107, 0.55), transparent);
+      pointer-events: none;
+    }
+
+    .editorial-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    }
+
+    .editorial-num {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 199, 107, 0.28);
+      padding: 0.15rem 0.6rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn, .choice, .fold-toggle, .step-button, .pledge {
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn:hover:not(:disabled),
+    .choice:hover:not(:disabled),
+    .fold-toggle:hover,
+    .step-button:hover,
+    .pledge:hover {
+      transform: translateY(-2px);
+    }
+
+    /* الأزرار التحريرية الفخمة */
+    .primary {
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #041316;
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      box-shadow: 0 8px 24px rgba(20, 184, 166, 0.30);
+    }
+
+    .primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+      box-shadow: 0 10px 28px rgba(45, 212, 191, 0.42);
+    }
+
+    .outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-strong);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .outline:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(45, 212, 191, 0.55);
+      color: var(--teal);
+    }
+
+    /* فقاعات الأيقونات */
+    .icon-bubble {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .section-heading-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      padding: 0.55rem;
+      border-radius: 13px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+    }
+
+    .section-heading-icon.violet {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border-color: rgba(167, 139, 250, 0.28);
+    }
+
+    .section-heading-icon.coral {
+      background: var(--coral-soft);
+      color: var(--coral);
+      border-color: rgba(251, 113, 133, 0.28);
+    }
+
+    .section-heading-icon.gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(245, 199, 107, 0.28);
+    }
+
+    .step-status-icon {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      margin-top: 0.25rem;
+      color: var(--teal);
+    }
+
+    /* بطاقات المفاهيم القابلة للطي */
+    .fold-toggle {
+      color: var(--ink-strong);
+      background: transparent;
+      border-bottom: 1px solid transparent;
+    }
+
+    .fold-toggle:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .fold-toggle[aria-expanded="true"] {
+      background: rgba(45, 212, 191, 0.06);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .fold-content { display: none; }
+    .fold-content.open { display: block; animation: reveal 0.28s ease-out; }
+
+    /* خطوات خطة الأمان */
+    .step-button {
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.03);
+      width: 100%;
+      text-align: right;
+      border-radius: 16px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      color: var(--ink);
+    }
+
+    .step-button.visible {
+      border-color: rgba(167, 139, 250, 0.35);
+      background: rgba(167, 139, 250, 0.08);
+    }
+
+    .step-button.completed {
+      border-color: rgba(45, 212, 191, 0.35);
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.10), rgba(14, 24, 42, 0.65));
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-weight: 800;
+      flex: 0 0 auto;
+      font-size: 0.95rem;
+    }
+
+    .step-button.completed .step-number {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #041316;
+    }
+
+    /* المواقف والاختبار */
+    .scenario, .question { display: none; }
+    .scenario.active, .question.active { display: block; animation: reveal 0.28s ease-out; }
+
+    .choice {
+      width: 100%;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      font-size: 1.15rem !important;
+      line-height: 1.6 !important;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .choice:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(45, 212, 191, 0.45);
+    }
+
+    .choice.correct {
+      background: rgba(20, 184, 166, 0.18) !important;
+      border-color: var(--teal) !important;
+      color: #99f6e4 !important;
+      font-weight: 700;
+      box-shadow: 0 0 22px rgba(45, 212, 191, 0.15);
+    }
+
+    .choice.incorrect {
+      background: rgba(244, 63, 94, 0.16) !important;
+      border-color: var(--coral) !important;
+      color: #fecdd3 !important;
+    }
+
+    .choice:disabled { cursor: default; }
+
+    .feedback {
+      display: none;
+      border-right: 4px solid var(--teal);
+      background: rgba(20, 184, 166, 0.11);
+      border-top: 1px solid rgba(45, 212, 191, 0.22);
+      border-bottom: 1px solid rgba(45, 212, 191, 0.22);
+      border-left: 1px solid rgba(45, 212, 191, 0.22);
+      color: #ccfbf1;
+    }
+
+    .feedback.show { display: block; animation: reveal 0.25s ease-out; }
+
+    /* بطاقات التعهد (ميثاق الطالبة) */
+    .pledge {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.15rem !important;
+    }
+
+    .pledge:hover {
+      border-color: rgba(45, 212, 191, 0.45);
+      background: rgba(255, 255, 255, 0.065);
+    }
+
+    .pledge.checked {
+      background: linear-gradient(145deg, rgba(20, 184, 166, 0.20), rgba(13, 148, 136, 0.08));
+      border-color: var(--teal);
+      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.18);
+      color: #ccfbf1;
+    }
+
+    .check-icon { display: none; }
+    .pledge.checked .check-icon { display: block; color: var(--teal); }
+
+    /* بطاقات فرعية داخل الأقسام */
+    .sub-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sub-card-teal {
+      background: rgba(45, 212, 191, 0.07);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+    }
+
+    .sub-card-violet {
+      background: rgba(167, 139, 250, 0.08);
+      border: 1px solid rgba(167, 139, 250, 0.24);
+    }
+
+    .sub-card-gold {
+      background: rgba(245, 199, 107, 0.07);
+      border: 1px solid rgba(245, 199, 107, 0.24);
+    }
+
+    .sub-card-sky {
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .sub-card-coral {
+      background: rgba(251, 113, 133, 0.08);
+      border: 1px solid rgba(251, 113, 133, 0.24);
+    }
+
+    /* شريط الأدوات المدمج في أعلى اليسار بدون سكرول */
+    .toolbar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 9999px;
+      padding: 3px 5px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(12px);
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 7px;
+      font-size: 11px !important;
+      font-weight: 700;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+      line-height: 1;
+    }
+
+    .tool-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .tool-btn:active {
+      transform: scale(0.95);
+    }
+
+    .tool-btn.active {
+      background: var(--teal) !important;
+      color: #041316 !important;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* شريط رسالة اليوم */
+    .message-strip {
+      background: linear-gradient(120deg, rgba(16, 28, 52, 0.85), rgba(15, 36, 46, 0.82));
+      border: 1px solid rgba(45, 212, 191, 0.24);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(16px);
+    }
+
+    /* البطاقة الختامية */
+    .closing-card {
+      background: linear-gradient(155deg, rgba(16, 27, 50, 0.90), rgba(8, 16, 30, 0.92));
+      border: 1px solid rgba(245, 199, 107, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 199, 107, 0.55), transparent);
+      pointer-events: none;
+    }
+
+    /* وضع التباين العالي (High Contrast — للغرف شديدة الإضاءة وسهولة القراءة) */
+    .high-contrast {
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    .high-contrast #bg-canvas,
+    .high-contrast .ambient-vignette {
+      display: none !important;
+    }
+    .high-contrast .card,
+    .high-contrast .hero-card,
+    .high-contrast .message-strip,
+    .high-contrast .closing-card {
+      background: #ffffff !important;
+      border: 2px solid #000000 !important;
+      box-shadow: none !important;
+      color: #000000 !important;
+    }
+    .high-contrast h1, .high-contrast h2, .high-contrast h3, .high-contrast h4,
+    .high-contrast p, .high-contrast span, .high-contrast strong, .high-contrast button {
+      color: #000000 !important;
+    }
+    .high-contrast .sub-card,
+    .high-contrast .sub-card-teal,
+    .high-contrast .sub-card-violet,
+    .high-contrast .sub-card-gold,
+    .high-contrast .sub-card-sky,
+    .high-contrast .sub-card-coral,
+    .high-contrast .choice,
+    .high-contrast .step-button,
+    .high-contrast .pledge,
+    .high-contrast .feedback,
+    .high-contrast .toolbar-pill {
+      background: #f8fafc !important;
+      border: 2px solid #000000 !important;
+      color: #000000 !important;
+    }
+    .high-contrast .choice.correct,
+    .high-contrast .pledge.checked,
+    .high-contrast .step-button.completed {
+      background: #ccfbf1 !important;
+      border: 3px solid #000000 !important;
+    }
+    .high-contrast .choice.incorrect {
+      background: #ffe4e6 !important;
+      border: 3px solid #000000 !important;
+    }
+    .high-contrast .primary,
+    .high-contrast .tool-btn.active {
+      background: #000000 !important;
+      color: #ffffff !important;
+    }
+    .high-contrast .primary span,
+    .high-contrast .primary i,
+    .high-contrast .tool-btn.active span,
+    .high-contrast .tool-btn.active i {
+      color: #ffffff !important;
+    }
+
+    /* وضع السبورة التفاعلية (Smartboard Mode) */
+    .smartboard-mode {
+      --base-font-size: 25px;
+    }
+    .smartboard-mode .lesson-wrap {
+      max-width: 1440px;
+      padding: 2rem 1.5rem;
+    }
+    .smartboard-mode .card {
+      padding: 2.25rem !important;
+      border-width: 2px !important;
+    }
+    .smartboard-mode .choice,
+    .smartboard-mode .step-button,
+    .smartboard-mode .pledge {
+      padding: 1.35rem 1.6rem !important;
+      font-size: 1.25rem !important;
+      border-width: 2px !important;
+      border-radius: 20px !important;
+    }
+    .smartboard-mode .step-number {
+      width: 48px !important;
+      height: 48px !important;
+      font-size: 1.35rem !important;
+    }
+    .smartboard-mode .icon-bubble {
+      width: 56px !important;
+      height: 56px !important;
+    }
+    .smartboard-mode .section-heading-icon {
+      width: 52px !important;
+      height: 52px !important;
+    }
+
+    /* تكيف الشاشات العريضة و 4K تلقائياً */
+    @media (min-width: 1800px) {
+      :root {
+        --base-font-size: 22px;
+      }
+      .lesson-wrap {
+        max-width: 1320px;
+      }
+    }
+
+    /* تكيف الهواتف والشاشات الصغيرة */
+    @media (max-width: 640px) {
+      :root {
+        --base-font-size: 17px;
+      }
+      .lesson-wrap {
+        padding: 0.85rem 0.6rem 2rem;
+      }
+      .card {
+        padding: 1.2rem !important;
+        border-radius: 1.35rem !important;
+      }
+      .choice, .step-button, .pledge {
+        padding: 0.95rem 1.1rem !important;
+      }
+      .section-heading-icon {
+        width: 38px !important;
+        height: 38px !important;
+        padding: 0.45rem !important;
+      }
+      .tool-btn {
+        padding: 4px 5px;
+        font-size: 10px !important;
+        gap: 2px;
+      }
+      .toolbar-pill {
+        gap: 2px;
+        padding: 3px 4px;
+        margin-right: auto;
+      }
+    }
+
+    /* تعزيز أحجام الخطوط العربية للوضوح والراحة البصرية */
+    .text-xs { font-size: 0.95rem !important; line-height: 1.6 !important; }
+    .text-sm { font-size: 1.08rem !important; line-height: 1.65 !important; }
+    .text-base { font-size: 1.22rem !important; line-height: 1.7 !important; }
+    .text-lg { font-size: 1.38rem !important; line-height: 1.6 !important; }
+    .text-xl { font-size: 1.58rem !important; }
+    .text-2xl { font-size: 1.88rem !important; }
+    .text-3xl { font-size: 2.35rem !important; }
+    .text-4xl { font-size: 2.85rem !important; }
+
+    .step-button strong {
+      font-size: 1.2rem !important;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* الطباعة النظيفة لميثاق الطالبة على ورق أبيض */
+    @media print {
+      html, body, .app-shell {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      #bg-canvas, .ambient-vignette,
+      .no-print, header, aside, #concepts, #safety, #scenarios, #quiz, #discussion, footer, #closing-section {
+        display: none !important;
+      }
+      #charter {
+        display: block !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+        border: 3px double #15456f !important;
+        padding: 2rem !important;
+      }
+      #charter h2, #charter p, #charter span {
+        color: #0f172a !important;
+      }
+      #charter .pledge {
+        background: #f8fafc !important;
+        border: 1.5px solid #15456f !important;
+        color: #0f172a !important;
+      }
+      #charter .pledge.checked {
+        background: #e2f8f5 !important;
+        border-color: #0d9488 !important;
+      }
+      .lesson-wrap { padding: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- خلفية HTML5 Canvas التفاعلية (أمواج الجسيمات المتوهجة + الدوائر الهندسية المتداخلة) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <div class="lesson-wrap">
+
+      <!-- شريط الرأس والتحكم (Dark Editorial Hero) -->
+      <header class="card hero-card rounded-3xl p-5 md:p-8 mb-5" aria-label="رأس الحصة">
+        <!-- السطر العلوي: الشارة في اليمين وشريط الأدوات المصغر في أعلى اليسار -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full font-bold tracking-wide" style="background: var(--teal-soft); color: var(--teal); border: 1px solid rgba(45, 212, 191, 0.28); font-size: 0.78rem;">
+            <span class="w-1.5 h-1.5 rounded-full" style="background: var(--teal); box-shadow: 0 0 8px var(--teal);"></span>
+            تعلم • تعاطف • أمان
+          </span>
+
+          <!-- شريط أدوات مصغر ومدمج في أعلى يسار الصفحة بدون سكرول -->
+          <div class="toolbar-pill no-print flex-shrink-0">
+            <button id="font-increase" type="button" class="tool-btn px-2" title="تكبير حجم الخط (A+)">
+              <span>A+</span>
+            </button>
+            <button id="font-decrease" type="button" class="tool-btn px-2" title="تصغير حجم الخط (A-)">
+              <span>A-</span>
+            </button>
+
+            <span class="w-px h-3.5 mx-0.5" style="background: rgba(255,255,255,0.16)" aria-hidden="true"></span>
+
+            <button id="toggle-board-mode" type="button" class="tool-btn" title="وضع السبورة الذكية (تكبير الخطوط وعناصر اللمس)">
+              <i data-lucide="presentation" style="width:13px;height:13px"></i>
+              <span class="btn-label">سبورة</span>
+            </button>
+
+            <button id="toggle-fullscreen" type="button" class="tool-btn" title="عرض ملء الشاشة للسبورة">
+              <i data-lucide="maximize" style="width:13px;height:13px"></i>
+              <span class="btn-label">ملء</span>
+            </button>
+
+            <button id="toggle-contrast" type="button" class="tool-btn" title="تبديل التباين العالي">
+              <i data-lucide="eye" style="width:13px;height:13px"></i>
+              <span>تباين</span>
+            </button>
+
+            <button id="quick-reset" type="button" class="tool-btn" title="إعادة تشغيل الحصة من البداية">
+              <i data-lucide="rotate-ccw" style="width:13px;height:13px"></i>
+              <span>إعادة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- عنوان الحصة وبيانات الإعداد -->
+        <div>
+          <h1 class="text-3xl md:text-4xl font-black tracking-tight text-white leading-tight">
+            حصة تفاعلية: <span style="background: linear-gradient(110deg, #5eead4, #f5c76b); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">معًا ضد التنمر</span>
+          </h1>
+          <p class="text-sm md:text-base mt-2.5" style="color: var(--muted-soft);">
+            دليل عملي وتفاعلي لبناء بيئة مدرسية يسودها الاحترام والمودة
+          </p>
+
+          <div class="editorial-divider my-5"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold" style="background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245, 199, 107, 0.28);">
+              <i data-lucide="user-check" style="width:16px;height:16px;color:var(--gold)"></i>
+              <span>إعداد: الأخصائية النفسية سارة العدوية</span>
+            </div>
+            <span class="text-xs font-medium hidden sm:inline-flex items-center gap-1.5" style="color: var(--muted);">
+              <i data-lucide="mouse-pointer-click" style="width:14px;height:14px;color:var(--teal)"></i>
+              حرّكي المؤشر أو المِسي الشاشة للتفاعل مع الخلفية
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- شريط رسالة اليوم -->
+      <aside class="message-strip rounded-2xl px-5 py-4 mb-7 flex gap-3.5 items-center">
+        <span class="w-9 h-9 rounded-xl grid place-items-center flex-shrink-0" style="background: var(--gold-soft); border: 1px solid rgba(245, 199, 107, 0.3);">
+          <i data-lucide="sparkles" style="width:20px;height:20px;color:var(--gold)"></i>
+        </span>
+        <span class="font-semibold text-sm md:text-base text-slate-200">
+          رسالة اليوم: <span class="editorial-serif text-lg md:text-xl font-bold" style="color: #5eead4;">«كلمة طيبة قد تُغيّر يومًا كاملًا، وموقفك الداعم يصنع فرقًا لا يُنسى.»</span>
+        </span>
+      </aside>
+
+      <main class="space-y-7">
+        <!-- 01. استكشاف المفاهيم الأساسية -->
+        <section id="concepts" class="space-y-4" aria-labelledby="concepts-title">
+          <div class="flex items-center gap-3.5 px-1 mb-2">
+            <i data-lucide="lightbulb" class="section-heading-icon gold" aria-hidden="true"></i>
+            <div>
+              <span class="editorial-num mb-1">01 • المفاهيم الأساسية</span>
+              <h2 id="concepts-title" class="text-xl md:text-2xl font-extrabold text-white">
+                استكشفي المفاهيم الأساسية
+              </h2>
+              <p class="text-xs" style="color: var(--muted);">اضغطي على الأقسام للتعرف على الفروق والأنواع والتأثيرات</p>
+            </div>
+          </div>
+
+          <!-- بطاقة 1: ما هو التنمر؟ -->
+          <article class="card rounded-2xl overflow-hidden">
+            <button class="fold-toggle w-full p-4 md:p-5 flex items-center justify-between text-right font-bold text-base" type="button" aria-expanded="false" aria-controls="definition-content">
+              <span class="flex items-center gap-3.5">
+                <span class="icon-bubble" style="background: var(--teal-soft); color: var(--teal)"><i data-lucide="help-circle"></i></span>
+                <span class="text-white">ما هو التنمر؟ والفرق بينه وبين الخلاف الطبيعي</span>
+              </span>
+              <i data-lucide="chevron-down" class="text-slate-400 transition-transform duration-200 flex-shrink-0"></i>
+            </button>
+            <div id="definition-content" class="fold-content px-5 pb-6 pt-4">
+              <p class="text-sm md:text-base leading-relaxed sub-card p-4 rounded-xl text-slate-200">
+                <strong class="text-white">التنمر</strong> هو سلوك مؤذٍ متكرر أو مقصود، يحدث فيه اختلال في موازين القوة أو القدرة على الدفاع عن النفس، وقد يكون لفظيًا أو جسديًا أو اجتماعيًا أو عبر الإنترنت.
+              </p>
+              <div class="grid md:grid-cols-2 gap-4 mt-4">
+                <div class="rounded-xl p-4 sub-card-teal">
+                  <div class="flex items-center gap-2 mb-2 font-bold" style="color: var(--teal);">
+                    <i data-lucide="refresh-cw" style="width:18px;height:18px"></i>
+                    <h3>الخلاف العادي</h3>
+                  </div>
+                  <p class="text-xs md:text-sm leading-relaxed text-slate-300">
+                    موقف عابر، تكون القوة فيه متكافئة ومتقاربة، ويمكن حله بالحوار والاعتذار والتفاهم دون قصد الإيذاء المستمر.
+                  </p>
+                </div>
+                <div class="rounded-xl p-4 sub-card-violet">
+                  <div class="flex items-center gap-2 mb-2 font-bold" style="color: var(--violet);">
+                    <i data-lucide="alert-triangle" style="width:18px;height:18px"></i>
+                    <h3>التنمر</h3>
+                  </div>
+                  <p class="text-xs md:text-sm leading-relaxed text-slate-300">
+                    أذى مقصود ومتكرر، فيه اختلال واضح في القوة، ويسبب ألمًا وخوفًا ويحتاج دائمًا إلى تدخل شخص بالغ موثوق لحله.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- بطاقة 2: أنواع التنمر -->
+          <article class="card rounded-2xl overflow-hidden">
+            <button class="fold-toggle w-full p-4 md:p-5 flex items-center justify-between text-right font-bold text-base" type="button" aria-expanded="false" aria-controls="types-content">
+              <span class="flex items-center gap-3.5">
+                <span class="icon-bubble" style="background: var(--violet-soft); color: var(--violet)"><i data-lucide="shapes"></i></span>
+                <span class="text-white">أنواع التنمر الأربعة</span>
+              </span>
+              <i data-lucide="chevron-down" class="text-slate-400 transition-transform duration-200 flex-shrink-0"></i>
+            </button>
+            <div id="types-content" class="fold-content px-5 pb-6 pt-4">
+              <div class="grid sm:grid-cols-2 gap-3.5">
+                <article class="p-4 rounded-xl sub-card hover:border-teal-400/40 transition-all">
+                  <div class="flex items-center gap-2.5 font-bold mb-1.5 text-white">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background: var(--teal); box-shadow: 0 0 8px var(--teal);"></span>
+                    <h3>تنمر لفظي</h3>
+                  </div>
+                  <p class="text-xs md:text-sm leading-relaxed text-slate-300">
+                    سخرية جارحة، ألقاب مهينة، أو تهديد بالكلام مثل تكرار لقب مزعج لزميلة رغم رجائها التوقف.
+                  </p>
+                </article>
+                <article class="p-4 rounded-xl sub-card hover:border-purple-400/40 transition-all">
+                  <div class="flex items-center gap-2.5 font-bold mb-1.5 text-white">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background: var(--violet); box-shadow: 0 0 8px var(--violet);"></span>
+                    <h3>تنمر اجتماعي</h3>
+                  </div>
+                  <p class="text-xs md:text-sm leading-relaxed text-slate-300">
+                    عزل متعمد، نشر شائعات مغرضة، أو تحريض الطالبات الأخريات على مقاطعة زميلة واستبعادها.
+                  </p>
+                </article>
+                <article class="p-4 rounded-xl sub-card hover:border-amber-400/40 transition-all">
+                  <div class="flex items-center gap-2.5 font-bold mb-1.5 text-white">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background: var(--gold); box-shadow: 0 0 8px var(--gold);"></span>
+                    <h3>تنمر جسدي</h3>
+                  </div>
+                  <p class="text-xs md:text-sm leading-relaxed text-slate-300">
+                    الدفع، الضرب، أو إتلاف وإخفاء ممتلكات وأدوات الزميلة عمدًا لإيذائها أو مضايقتها.
+                  </p>
+                </article>
+                <article class="p-4 rounded-xl sub-card hover:border-rose-400/40 transition-all">
+                  <div class="flex items-center gap-2.5 font-bold mb-1.5 text-white">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background: var(--coral); box-shadow: 0 0 8px var(--coral);"></span>
+                    <h3>تنمر إلكتروني</h3>
+                  </div>
+                  <p class="text-xs md:text-sm leading-relaxed text-slate-300">
+                    إرسال تعليقات مسيئة، نشر صور محرجة، أو إقصاء متعمد داخل مجموعات المحادثة الصفية.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </article>
+
+          <!-- بطاقة 3: كيف يؤثر التنمر؟ -->
+          <article class="card rounded-2xl overflow-hidden">
+            <button class="fold-toggle w-full p-4 md:p-5 flex items-center justify-between text-right font-bold text-base" type="button" aria-expanded="false" aria-controls="impact-content">
+              <span class="flex items-center gap-3.5">
+                <span class="icon-bubble" style="background: var(--gold-soft); color: var(--gold)"><i data-lucide="heart-crack"></i></span>
+                <span class="text-white">كيف يؤثر التنمر على الطالبة؟</span>
+              </span>
+              <i data-lucide="chevron-down" class="text-slate-400 transition-transform duration-200 flex-shrink-0"></i>
+            </button>
+            <div id="impact-content" class="fold-content px-5 pb-6 pt-4">
+              <p class="text-xs md:text-sm text-slate-300 leading-relaxed mb-4">
+                يترك التنمر آثارًا نفسية وجسدية عميقة، ومن الطبيعي الشعور بالضيق عند مواجهته، ولذلك فإن طلب الدعم هو دائمًا الحل الصحيح:
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+                <div class="p-3 rounded-xl sub-card-teal text-xs md:text-sm font-bold" style="color: #99f6e4;">
+                  😔 الحزن الدائم
+                </div>
+                <div class="p-3 rounded-xl sub-card-violet text-xs md:text-sm font-bold" style="color: #ddd6fe;">
+                  😰 القلق والتوتر
+                </div>
+                <div class="p-3 rounded-xl sub-card-gold text-xs md:text-sm font-bold" style="color: #fde68a;">
+                  📉 تراجع التركيز
+                </div>
+                <div class="p-3 rounded-xl sub-card-sky text-xs md:text-sm font-bold" style="color: #bae6fd;">
+                  🚪 تجنب المدرسة
+                </div>
+                <div class="p-3 rounded-xl sub-card-coral text-xs md:text-sm font-bold col-span-2 sm:col-span-1" style="color: #fecdd3;">
+                  💔 ضعف الثقة
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- بطاقة 4: دور المشاهدة الإيجابية -->
+          <article class="card rounded-2xl overflow-hidden">
+            <button class="fold-toggle w-full p-4 md:p-5 flex items-center justify-between text-right font-bold text-base" type="button" aria-expanded="false" aria-controls="bystander-content">
+              <span class="flex items-center gap-3.5">
+                <span class="icon-bubble" style="background: var(--coral-soft); color: var(--coral)"><i data-lucide="users-round"></i></span>
+                <span class="text-white">دوركِ كمشاهدة: كيف تصنعين الفرق؟</span>
+              </span>
+              <i data-lucide="chevron-down" class="text-slate-400 transition-transform duration-200 flex-shrink-0"></i>
+            </button>
+            <div id="bystander-content" class="fold-content px-5 pb-6 pt-4">
+              <p class="text-xs md:text-sm text-slate-300 leading-relaxed mb-4">
+                المشاهدة ليست محايدة؛ صمتنا أو ضحكنا يعطي المتنمر قوة، بينما تصرفنا الذكي والآمن يحمي زميلتنا:
+              </p>
+              <div class="grid md:grid-cols-3 gap-3">
+                <div class="p-4 rounded-xl sub-card-teal">
+                  <h4 class="font-bold text-sm mb-1.5 flex items-center gap-1.5" style="color: var(--teal);">
+                    <i data-lucide="heart" style="width:16px;height:16px"></i>
+                    1. أُساند زميلتي
+                  </h4>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    أقترب منها بهدوء وأقول لها: «أنا معكِ، ما حدث ليس ذنبكِ ولن نترككِ وحدكِ».
+                  </p>
+                </div>
+                <div class="p-4 rounded-xl sub-card-violet">
+                  <h4 class="font-bold text-sm mb-1.5 flex items-center gap-1.5" style="color: var(--violet);">
+                    <i data-lucide="megaphone" style="width:16px;height:16px"></i>
+                    2. أُبلّغ بأمان
+                  </h4>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    أخبر الأخصائية النفسية بهدوء ودون تعريض نفسي لأي خطر مباشر.
+                  </p>
+                </div>
+                <div class="p-4 rounded-xl sub-card-gold">
+                  <h4 class="font-bold text-sm mb-1.5 flex items-center gap-1.5" style="color: var(--gold);">
+                    <i data-lucide="slash" style="width:16px;height:16px"></i>
+                    3. أُوقف الانتشار
+                  </h4>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    لا أضحك على النكات المسيئة، ولا أشارك الشائعات أو أعيد توجيه الرسائل المؤذية إلكترونيًا.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 02. خطة الأمان (الخطوات العملية) -->
+        <section id="safety" class="card rounded-3xl p-6 md:p-8" aria-labelledby="safety-title">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3.5">
+              <i data-lucide="shield-check" class="section-heading-icon" aria-hidden="true"></i>
+              <div>
+                <span class="editorial-num mb-1">02 • خطوات الحماية الفعالة</span>
+                <h2 id="safety-title" class="text-xl md:text-2xl font-extrabold text-white">
+                  خطة الأمان في 5 خطوات
+                </h2>
+              </div>
+            </div>
+            <span id="plan-status" class="text-xs font-bold px-3.5 py-1.5 rounded-full self-start md:self-auto" style="background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245, 199, 107, 0.28);">
+              الخطوة 0 من 5 مكتملة
+            </span>
+          </div>
+
+          <div class="space-y-3" id="steps-list">
+            <button class="step-button hidden" type="button" data-step="0">
+              <span class="step-number">1</span>
+              <i data-lucide="check-circle-2" class="step-status-icon" aria-hidden="true"></i>
+              <div>
+                <strong class="block text-sm md:text-base font-bold text-white">ابتعدي بهدوء إلى مكان آمن</strong>
+                <span class="text-xs md:text-sm text-slate-300">إذا شعرتِ بالخطر أو الإزعاج، غادري المكان فورًا وتوجهي إلى ساحة أو فصل يتواجد به المعلمون.</span>
+              </div>
+            </button>
+
+            <button class="step-button hidden" type="button" data-step="1">
+              <span class="step-number">2</span>
+              <i data-lucide="check-circle-2" class="step-status-icon" aria-hidden="true"></i>
+              <div>
+                <strong class="block text-sm md:text-base font-bold text-white">لا تردي بالإساءة أو الانتقام</strong>
+                <span class="text-xs md:text-sm text-slate-300">الرد بالمثل قد يصعّد النزاع ويشتت المشكلة الأساسية؛ حافظي على ثباتك وكرامتك.</span>
+              </div>
+            </button>
+
+            <button class="step-button hidden" type="button" data-step="2">
+              <span class="step-number">3</span>
+              <i data-lucide="check-circle-2" class="step-status-icon" aria-hidden="true"></i>
+              <div>
+                <strong class="block text-sm md:text-base font-bold text-white">احتفظي بالدليل (خاصة إلكترونيًا)</strong>
+                <span class="text-xs md:text-sm text-slate-300">خذي لقطة شاشة للرسائل أو التعليقات المؤذية وتاريخها، ولا تحذفيها دون إطلاع شخص بالغ.</span>
+              </div>
+            </button>
+
+            <button class="step-button hidden" type="button" data-step="3">
+              <span class="step-number">4</span>
+              <i data-lucide="check-circle-2" class="step-status-icon" aria-hidden="true"></i>
+              <div>
+                <strong class="block text-sm md:text-base font-bold text-white">تحدثي مع شخص بالغ موثوق</strong>
+                <span class="text-xs md:text-sm text-slate-300">أخبري الأخصائية النفسية، الوالدين أو الإدارة المدرسية. الإبلاغ ليس وشاية بل حماية.</span>
+              </div>
+            </button>
+
+            <button class="step-button hidden" type="button" data-step="4">
+              <span class="step-number">5</span>
+              <i data-lucide="check-circle-2" class="step-status-icon" aria-hidden="true"></i>
+              <div>
+                <strong class="block text-sm md:text-base font-bold text-white">واصلي طلب المساعدة حتى ينتهي الموقف</strong>
+                <span class="text-xs md:text-sm text-slate-300">إن لم تُحل المشكلة من المرة الأولى، تحدثي مجددًا مع مسؤول آخر؛ من حقكِ التام أن تعيشي في أمان.</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-3 mt-6">
+            <button id="next-step" class="btn primary rounded-xl px-5 py-2.5 text-xs md:text-sm font-extrabold flex items-center gap-1.5" type="button">
+              <span>عرض الخطوة التالية</span>
+              <i data-lucide="chevron-left" style="width:16px;height:16px"></i>
+            </button>
+            <button id="show-all-steps" class="btn outline rounded-xl px-5 py-2.5 text-xs md:text-sm font-bold" type="button">
+              عرض الخطة كاملة
+            </button>
+          </div>
+        </section>
+
+        <!-- 03. مواقف وقرارات (تطبيق عملي) -->
+        <section id="scenarios" class="card rounded-3xl p-6 md:p-8" aria-labelledby="scenarios-title">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
+            <div class="flex items-center gap-3.5">
+              <i data-lucide="alert-circle" class="section-heading-icon violet" aria-hidden="true"></i>
+              <div>
+                <span class="editorial-num mb-1">03 • تطبيق واقعي</span>
+                <h2 id="scenarios-title" class="text-xl md:text-2xl font-extrabold text-white">
+                  مواقف وقرارات ذكية
+                </h2>
+              </div>
+            </div>
+            <span id="scenario-counter" class="text-xs font-bold px-3.5 py-1.5 rounded-full self-start md:self-auto" style="background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(167, 139, 250, 0.28);">
+              الموقف 1 من 3
+            </span>
+          </div>
+
+          <!-- الموقف 1 -->
+          <article class="scenario active" data-correct="1">
+            <h3 class="font-bold text-base md:text-lg mb-4 text-white leading-relaxed">
+              ١. لاحظتِ في ساحة المدرسة مجموعة من الطالبات يتعمدن عزل زميلة ومنعها من الجلوس معهن والضحك عليها. ماذا تفعلين؟
+            </h3>
+            <div class="space-y-2.5">
+              <button class="choice" type="button">أتجاهل الموقف حتى لا أصبح هدفًا للتنمر أنا أيضًا.</button>
+              <button class="choice" type="button">أدعم الزميلة بكلمة لطيفة في وقت آمن، وأخبر الأخصائية النفسية بما حدث.</button>
+              <button class="choice" type="button">أنشر ما حدث مع الطالبات في مجموعة أخرى للسخرية منهن.</button>
+            </div>
+            <div class="feedback rounded-xl p-4 mt-4 text-xs md:text-sm font-semibold">
+              ✅ أحسنتِ! التصرف الآمن والذكي هو دعم الزميلة لتعلم أنها ليست وحدها، وإبلاغ جهة مسؤولة في المدرسة لمعالجة الأمر بحكمة.
+            </div>
+          </article>
+
+          <!-- الموقف 2 -->
+          <article class="scenario" data-correct="2">
+            <h3 class="font-bold text-base md:text-lg mb-4 text-white leading-relaxed">
+              ٢. وصلتك رسالة على تطبيق الدردشة تتضمن شائعة وصورة مسيئة لإحدى زميلات الصف. ما التصرف الصحيح؟
+            </h3>
+            <div class="space-y-2.5">
+              <button class="choice" type="button">أعيد توجيه الرسالة لمجموعات أخرى لأستطلع رأي صديقاتي.</button>
+              <button class="choice" type="button">أكتب تعليقًا مهينًا على الرسالة للشخص الذي أرسلها.</button>
+              <button class="choice" type="button">أتوقف فورًا عن نشرها، وأحتفظ بنسخة من الدليل، وأُبلغ ولية أمري أو الأخصائية النفسية.</button>
+            </div>
+            <div class="feedback rounded-xl p-4 mt-4 text-xs md:text-sm font-semibold">
+              ✅ تصرف واعٍ ومسؤول! عدم تمرير الرسالة يقطع سلسلة الأذى، والاحتفاظ بالدليل يحمي حقوق الزميلة ويسهّل محاسبة المتسبب.
+            </div>
+          </article>
+
+          <!-- الموقف 3 -->
+          <article class="scenario" data-correct="0">
+            <h3 class="font-bold text-base md:text-lg mb-4 text-white leading-relaxed">
+              ٣. أثناء الحصة، تعثرت زميلة وسقطت كتبها، فبدأت طالبة بالسخرية منها وتكرار تعليقات محرجة. ماذا تفعلين؟
+            </h3>
+            <div class="space-y-2.5">
+              <button class="choice" type="button">لا أضحك معهن، وأساعد الزميلة في جمع كتبها وأشعرها بالأمان.</button>
+              <button class="choice" type="button">أشارك بالضحك الخفيف حتى لا أشعر بالإحراج أمام البقية.</button>
+              <button class="choice" type="button">أقوم بتصوير الحادثة بهاتفي لمشاركتها مع زميلاتي في المنزل.</button>
+            </div>
+            <div class="feedback rounded-xl p-4 mt-4 text-xs md:text-sm font-semibold">
+              ✅ تصرف نبيل! وقوفكِ الإيجابي يكسر شوكة المتنمر، ويمنح الزميلة الثقة والاطمئنان.
+            </div>
+          </article>
+
+          <button id="next-scenario" class="btn primary rounded-xl px-5 py-2.5 text-xs md:text-sm font-extrabold mt-5 hidden" type="button">
+            الانتقال للموقف التالي
+          </button>
+
+          <div id="scenario-complete" class="hidden mt-5 rounded-2xl p-5 font-bold text-center sub-card-teal" style="color: #99f6e4;">
+            🎉 رائع جدًا! أكملتِ نشاط المواقف والقرارات بنجاح وأظهرتِ وعيًا عاليًا.
+          </div>
+        </section>
+
+        <!-- 04. اختبري فهمك (الكويز التفاعلي) -->
+        <section id="quiz" class="card rounded-3xl p-6 md:p-8" aria-labelledby="quiz-title">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
+            <div class="flex items-center gap-3.5">
+              <i data-lucide="brain" class="section-heading-icon violet" aria-hidden="true"></i>
+              <div>
+                <span class="editorial-num mb-1">04 • تقييم سريع</span>
+                <h2 id="quiz-title" class="text-xl md:text-2xl font-extrabold text-white">
+                  اختبري معلوماتك
+                </h2>
+              </div>
+            </div>
+            <span id="quiz-counter" class="text-xs font-bold px-3.5 py-1.5 rounded-full self-start md:self-auto" style="background: var(--sky-soft); color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.28);">
+              السؤال 1 من 5
+            </span>
+          </div>
+
+          <!-- س 1 -->
+          <article class="question active" data-correct="1">
+            <h3 class="text-base md:text-lg font-bold mb-4 text-white leading-relaxed">
+              ١. ما الفارق الجوهري بين الخلاف العادي والتنمر؟
+            </h3>
+            <div class="space-y-2.5">
+              <button class="choice" type="button">الخلاف دائمًا أخطر وأشد من التنمر.</button>
+              <button class="choice" type="button">التنمر سلوك مقصود ومتكرر وفيه اختلال واضح في القوة.</button>
+              <button class="choice" type="button">لا يوجد أي فارق، كلاهما مصطلح لنفس الموقف.</button>
+            </div>
+            <div class="feedback rounded-xl p-4 mt-4 text-xs md:text-sm font-semibold">
+              صحيح! التنمر يتسم بالتكرار والقصدية واختلال ميزان القوة بين الطرفين.
+            </div>
+          </article>
+
+          <!-- س 2 -->
+          <article class="question" data-correct="2">
+            <h3 class="text-base md:text-lg font-bold mb-4 text-white leading-relaxed">
+              ٢. عندما تشاهدين محتوى تنمريًا على الإنترنت، ما القاعدة الذهبية للتعامل معه؟
+            </h3>
+            <div class="space-y-2.5">
+              <button class="choice" type="button">إعادة نشره للتحذير منه بين المجموعات.</button>
+              <button class="choice" type="button">الرد بنفس الأسلوب المهين لمعاقبة الفاعل.</button>
+              <button class="choice" type="button">عدم التفاعل أو النشر، وحفظ الدليل، وإبلاغ شخص بالغ موثوق.</button>
+            </div>
+            <div class="feedback rounded-xl p-4 mt-4 text-xs md:text-sm font-semibold">
+              إجابة دقيقة! عدم المساهمة في الانتشار واللجوء لشخص بالغ هو الحل الأمثل.
+            </div>
+          </article>
+
+          <!-- س 3 -->
+          <article class="question" data-correct="0">
+            <h3 class="text-base md:text-lg font-bold mb-4 text-white leading-relaxed">
+              ٣. من هم الأشخاص الذين يوصى دائمًا باللجوء إليهم عند مواجهة التنمر؟
+            </h3>
+            <div class="space-y-2.5">
+              <button class="choice" type="button">الوالدان، الأخصائية النفسية، أو إدارة المدرسة.</button>
+              <button class="choice" type="button">لا أحد؛ يجب أن أتحمل الأمر بمفردي حتى لا أكون ضعيفة.</button>
+              <button class="choice" type="button">حسابات مجهولة على شبكات التواصل لطلب النصح.</button>
+            </div>
+            <div class="feedback rounded-xl p-4 mt-4 text-xs md:text-sm font-semibold">
+              ممتاز! طلب المساعدة من الكبار الموثوقين هو تصرف واثق وذكي.
+            </div>
+          </article>
+
+          <!-- س 4 -->
+          <article class="question" data-correct="1">
+            <h3 class="text-base md:text-lg font-bold mb-4 text-white leading-relaxed">
+              ٤. لماذا يُعد الاحتفاظ بلقطة الشاشة (الدليل) مهمًا في التنمر الإلكتروني؟
+            </h3>
+            <div class="space-y-2.5">
+              <button class="choice" type="button">لنشرها لاحقًا وفضح المتنمر علنًا.</button>
+              <button class="choice" type="button">لتوثيق الواقعة ومساعدة المسؤولين على اتخاذ الإجراء اللازم دون إنكار.</button>
+              <button class="choice" type="button">لتهديد المتنمر وابتزازه.</button>
+            </div>
+            <div class="feedback rounded-xl p-4 mt-4 text-xs md:text-sm font-semibold">
+              رائع! توثيق الدليل يحفظ الحقوق ويساعد المدرسة والجهات المختصة على التدخل بإنصاف.
+            </div>
+          </article>
+
+          <!-- س 5 -->
+          <article class="question" data-correct="2">
+            <h3 class="text-base md:text-lg font-bold mb-4 text-white leading-relaxed">
+              ٥. أي العبارات التالية تمثل مساندة حقيقية لزميلة تعرضت للتنمر؟
+            </h3>
+            <div class="space-y-2.5">
+              <button class="choice" type="button">«الأمر لا يستحق كل هذا البكاء، تجاهليه فقط!»</button>
+              <button class="choice" type="button">«لماذا لم تكوني أقوى وتضربينها بالمثل؟»</button>
+              <button class="choice" type="button">«أنا هنا بجانبكِ، لستِ وحدكِ وما حدث ليس ذنبكِ، لنذهب معًا للأخصائية النفسية.»</button>
+            </div>
+            <div class="feedback rounded-xl p-4 mt-4 text-xs md:text-sm font-semibold">
+              أحسنتِ! المساندة لا تلوم الضحية، بل تحتضن مشاعرها وتساعدها على طلب الدعم.
+            </div>
+          </article>
+
+          <button id="next-question" class="btn primary rounded-xl px-5 py-2.5 text-xs md:text-sm font-extrabold mt-5 hidden" type="button">
+            السؤال التالي
+          </button>
+
+          <!-- لوحة نتيجة الاختبار -->
+          <div id="quiz-result" class="hidden text-center py-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3" style="background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245, 199, 107, 0.35);">
+              <i data-lucide="award" style="width:36px;height:36px"></i>
+            </div>
+            <h3 id="result-title" class="text-2xl font-extrabold mb-2 text-white"></h3>
+            <p id="result-score" class="font-extrabold text-lg mb-2" style="color: var(--teal);"></p>
+            <p id="result-advice" class="text-sm text-slate-300 leading-relaxed max-w-lg mx-auto mb-6"></p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button id="retry-btn" class="btn primary rounded-xl px-5 py-2.5 text-xs md:text-sm font-extrabold" type="button">
+                إعادة المحاولة
+              </button>
+              <button id="restart-from-result" class="btn outline rounded-xl px-5 py-2.5 text-xs md:text-sm font-bold" type="button">
+                إعادة الحصة من البداية
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05. حوار الصف (محاور للنقاش الجماعي) -->
+        <section id="discussion" class="card rounded-3xl p-6 md:p-8" aria-labelledby="discussion-title">
+          <div class="flex items-center gap-3.5 mb-6">
+            <i data-lucide="messages-square" class="section-heading-icon coral" aria-hidden="true"></i>
+            <div>
+              <span class="editorial-num mb-1">05 • حوار صفي مشترك</span>
+              <h2 id="discussion-title" class="text-xl md:text-2xl font-extrabold text-white">
+                محاور للنقاش مع الزميلات
+              </h2>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <article class="rounded-2xl p-5 sub-card-teal flex flex-col justify-between">
+              <div>
+                <div class="w-10 h-10 rounded-xl grid place-items-center mb-3" style="background: rgba(45, 212, 191, 0.16); color: var(--teal);">
+                  <i data-lucide="user-plus" style="width:20px;height:20px"></i>
+                </div>
+                <h3 class="font-bold text-base text-white mb-2">كيف نساند طالبة جديدة؟</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  ما هي أبسط المبادرات الصباحية لدمج طالبة جديدة في الفصل وحمايتها من مشاعر العزلة والوحدة؟
+                </p>
+              </div>
+            </article>
+
+            <article class="rounded-2xl p-5 sub-card-violet flex flex-col justify-between">
+              <div>
+                <div class="w-10 h-10 rounded-xl grid place-items-center mb-3" style="background: rgba(167, 139, 250, 0.16); color: var(--violet);">
+                  <i data-lucide="shield-alert" style="width:20px;height:20px"></i>
+                </div>
+                <h3 class="font-bold text-base text-white mb-2">ماذا نفعل عند وصول رسالة مسيئة؟</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  كيف نضع ميثاقًا داخل مجموعات «الواتساب» الصفية يمنع تمامًا تداول أي نكات أو صور تمس كرامة زميلة؟
+                </p>
+              </div>
+            </article>
+
+            <article class="rounded-2xl p-5 sub-card-sky flex flex-col justify-between">
+              <div>
+                <div class="w-10 h-10 rounded-xl grid place-items-center mb-3" style="background: rgba(56, 189, 248, 0.16); color: var(--sky);">
+                  <i data-lucide="flame" style="width:20px;height:20px"></i>
+                </div>
+                <h3 class="font-bold text-base text-white mb-2">كيف نطفئ نار الشائعة؟</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  ما هي العبارة الحازمة التي يمكن أن تقوليها لزميلاتك عندما تبدأ إحداهن بنقل كلام أو إشاعة مغرضة؟
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 06. ميثاق الصف الآمن والطباعة -->
+        <section id="charter" class="card rounded-3xl p-6 md:p-8" aria-labelledby="charter-title">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3.5">
+              <i data-lucide="scroll-text" class="section-heading-icon" aria-hidden="true"></i>
+              <div>
+                <span class="editorial-num mb-1">06 • نتعهد ونلتزم معًا</span>
+                <h2 id="charter-title" class="text-xl md:text-2xl font-extrabold text-white">
+                  ميثاق الطالبة: بيئة آمنة ومحترمة
+                </h2>
+              </div>
+            </div>
+            <button id="print-btn" class="btn outline rounded-xl px-4 py-2.5 text-xs md:text-sm font-bold flex items-center gap-2 self-start sm:self-auto no-print" type="button">
+              <i data-lucide="printer" style="width:16px;height:16px"></i>
+              <span>طباعة الميثاق</span>
+            </button>
+          </div>
+
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed mb-5">
+            اضغطي على بنود التعهد الأربعة لتأكيد التزامك بجعل صفكِ ومدرستكِ بيئة قائمة على الدعم والمودة:
+          </p>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button class="pledge rounded-2xl p-4 font-bold text-right flex items-center justify-between gap-2" type="button" aria-pressed="false">
+              <div>
+                <span class="block text-sm md:text-base font-extrabold text-white mb-1">١. نحترم</span>
+                <span class="block text-xs text-slate-300 font-normal">أتعامل بلباقة وأرفض الألقاب المسيئة</span>
+              </div>
+              <i class="check-icon" data-lucide="check-circle-2" style="width:24px;height:24px"></i>
+            </button>
+
+            <button class="pledge rounded-2xl p-4 font-bold text-right flex items-center justify-between gap-2" type="button" aria-pressed="false">
+              <div>
+                <span class="block text-sm md:text-base font-extrabold text-white mb-1">٢. نُساند</span>
+                <span class="block text-xs text-slate-300 font-normal">أقف بجانب زميلتي ولا أتركها وحدها</span>
+              </div>
+              <i class="check-icon" data-lucide="check-circle-2" style="width:24px;height:24px"></i>
+            </button>
+
+            <button class="pledge rounded-2xl p-4 font-bold text-right flex items-center justify-between gap-2" type="button" aria-pressed="false">
+              <div>
+                <span class="block text-sm md:text-base font-extrabold text-white mb-1">٣. لا ننشر الأذى</span>
+                <span class="block text-xs text-slate-300 font-normal">لا أضحك على التنمر ولا أشارك الشائعات</span>
+              </div>
+              <i class="check-icon" data-lucide="check-circle-2" style="width:24px;height:24px"></i>
+            </button>
+
+            <button class="pledge rounded-2xl p-4 font-bold text-right flex items-center justify-between gap-2" type="button" aria-pressed="false">
+              <div>
+                <span class="block text-sm md:text-base font-extrabold text-white mb-1">٤. نطلب المساعدة</span>
+                <span class="block text-xs text-slate-300 font-normal">أبلغ المسؤولين فورًا عند رؤية أي خطر</span>
+              </div>
+              <i class="check-icon" data-lucide="check-circle-2" style="width:24px;height:24px"></i>
+            </button>
+          </div>
+
+          <div id="charter-message" class="hidden rounded-2xl p-5 mt-6 font-bold text-center sub-card-teal" style="color: #99f6e4;">
+            🌟 مبارك! لقد وقّعتِ على بنود ميثاق الصف الآمن بالكامل.. شكرًا لكونكِ عنصر أمان ومصدر طمأنينة لزميلاتك!
+          </div>
+
+          <div class="mt-6 pt-4 flex flex-col sm:flex-row items-center justify-between text-xs gap-2" style="border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted);">
+            <span class="font-bold flex items-center gap-1.5" style="color: var(--gold);">
+              <i data-lucide="award" style="width:15px;height:15px"></i>
+              إعداد: الأخصائية النفسية سارة العدوية
+            </span>
+            <span>ميثاق شرف الطالبة • معًا لصنع صف آمن ومحترم</span>
+          </div>
+        </section>
+
+        <!-- البطاقة الختامية -->
+        <section id="closing-section" class="card closing-card rounded-3xl p-8 md:p-12 text-center">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background: var(--coral-soft); border: 1px solid rgba(251, 113, 133, 0.3);">
+            <i data-lucide="heart" style="width:28px;height:28px;color:var(--coral)"></i>
+          </div>
+          <h2 class="editorial-serif text-2xl md:text-3xl font-bold text-white mb-4 leading-snug">
+            «كلمة واحدة قد تجرح، ولكن كلمة طيبة واحدة قادرة على تغيير يوم بأكمله.»
+          </h2>
+          <p class="text-xs sm:text-sm md:text-base font-medium max-w-4xl mx-auto mb-4 text-center sm:whitespace-nowrap" style="color: #5eead4;">
+            شكرًا لمشاركتكِ الإيجابية في هذه الحصة التفاعلية. كوني دائمًا الصوت الداعم للخير.
+          </p>
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-7" style="background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245, 199, 107, 0.3);">
+            <i data-lucide="user-check" style="width:16px;height:16px;color:var(--gold)"></i>
+            <span>إعداد: الأخصائية النفسية سارة العدوية</span>
+          </div>
+          <div>
+            <button id="restart-all" class="btn primary rounded-xl px-7 py-3 font-extrabold text-xs md:text-sm inline-flex items-center gap-2" type="button">
+              <i data-lucide="rotate-ccw" style="width:16px;height:16px"></i>
+              <span>إعادة الحصة من البداية</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="text-center py-7 text-xs" style="color: var(--muted);">
+        <p>إذا شعرتِ بعدم الأمان أو استمر الأذى، تحدثي اليوم مع شخص بالغ موثوق في المدرسة أو المنزل.</p>
+        <p class="mt-1.5">إعداد: الأخصائية النفسية سارة العدوية • محتوى تعليمي تفاعلي توعوي لمناهضة التنمر المدرسي • معًا لنصنع بيئة آمنة للجميع</p>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1) خلفية HTML5 Canvas التفاعلية:
+          أمواج الجسيمات المتوهجة + الدوائر الهندسية المتداخلة المتفاعلة مع المؤشر واللمس
+       ========================================================================= */
+    (function initInteractiveCanvas() {
+      const canvas = document.getElementById('bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // تتبع المؤشر / اللمس بسلاسة (Smooth Damping)
+      const pointer = {
+        x: width * 0.5,
+        y: height * 0.4,
+        targetX: width * 0.5,
+        targetY: height * 0.4,
+        active: false,
+        strength: 0
+      };
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      // تفاعل الفأرة واللمس
+      window.addEventListener('mousemove', (e) => {
+        pointer.targetX = e.clientX;
+        pointer.targetY = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', () => {
+        pointer.active = false;
+      });
+
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) {
+          pointer.targetX = e.touches[0].clientX;
+          pointer.targetY = e.touches[0].clientY;
+          pointer.active = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+          pointer.targetX = e.touches[0].clientX;
+          pointer.targetY = e.touches[0].clientY;
+          pointer.active = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        pointer.active = false;
+      }, { passive: true });
+
+      // الدوائر الهندسية المتداخلة
+      const geometricRings = [
+        { rx: 0.18, ry: 0.22, radiusRatio: 0.24, speed: 0.00022, phase: 0.0, color: '45, 212, 191', alpha: 0.14, dashed: false, parallax: 26, orbits: 2 },
+        { rx: 0.24, ry: 0.29, radiusRatio: 0.16, speed: -0.00031, phase: 1.4, color: '245, 199, 107', alpha: 0.12, dashed: true, parallax: 38, orbits: 1 },
+        { rx: 0.82, ry: 0.18, radiusRatio: 0.27, speed: -0.00018, phase: 2.1, color: '167, 139, 250', alpha: 0.13, dashed: false, parallax: 22, orbits: 2 },
+        { rx: 0.76, ry: 0.26, radiusRatio: 0.15, speed: 0.00036, phase: 0.8, color: '56, 189, 248', alpha: 0.13, dashed: true, parallax: 34, orbits: 1 },
+        { rx: 0.50, ry: 0.54, radiusRatio: 0.34, speed: 0.00014, phase: 3.3, color: '45, 212, 191', alpha: 0.08, dashed: true, parallax: 16, orbits: 2 },
+        { rx: 0.85, ry: 0.80, radiusRatio: 0.22, speed: 0.00025, phase: 4.5, color: '245, 199, 107', alpha: 0.11, dashed: false, parallax: 28, orbits: 1 },
+        { rx: 0.14, ry: 0.82, radiusRatio: 0.20, speed: -0.00027, phase: 5.2, color: '167, 139, 250', alpha: 0.11, dashed: true, parallax: 24, orbits: 1 }
+      ];
+
+      // طبقات أمواج الجسيمات المتوهجة
+      const waveLayers = [
+        { yBase: 0.30, amp: 38, freq: 0.0038, speed: 0.00075, phase: 0.0, count: 52, color: '45, 212, 191', lineAlpha: 0.15, dotSize: 2.2 },
+        { yBase: 0.48, amp: 48, freq: 0.0031, speed: 0.00058, phase: 1.8, count: 56, color: '167, 139, 250', lineAlpha: 0.13, dotSize: 2.0 },
+        { yBase: 0.66, amp: 42, freq: 0.0042, speed: 0.00066, phase: 3.4, count: 50, color: '56, 189, 248', lineAlpha: 0.12, dotSize: 2.1 },
+        { yBase: 0.80, amp: 30, freq: 0.0035, speed: 0.00048, phase: 4.9, count: 44, color: '245, 199, 107', lineAlpha: 0.10, dotSize: 1.8 }
+      ];
+
+      // جسيمات غبار ضوئي عائم ناعم في الخلفية
+      const dustCount = 36;
+      const dustParticles = Array.from({ length: dustCount }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.00009,
+        vy: (Math.random() - 0.5) * 0.00009,
+        r: 0.9 + Math.random() * 1.6,
+        color: i % 3 === 0 ? '45, 212, 191' : (i % 3 === 1 ? '245, 199, 107' : '167, 139, 250'),
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      let time = 0;
+      let animId = null;
+
+      function drawFrame(now) {
+        if (document.hidden) {
+          animId = requestAnimationFrame(drawFrame);
+          return;
+        }
+
+        time = prefersReducedMotion ? 0 : now;
+
+        // تنعيم حركة المؤشر
+        pointer.x += (pointer.targetX - pointer.x) * 0.08;
+        pointer.y += (pointer.targetY - pointer.y) * 0.08;
+        const targetStrength = pointer.active ? 1 : 0;
+        pointer.strength += (targetStrength - pointer.strength) * 0.06;
+
+        // مسح الخلفية بلون ليلي عميق
+        ctx.fillStyle = '#050811';
+        ctx.fillRect(0, 0, width, height);
+
+        // هالة ناعمة تتبع المؤشر / اللمس
+        if (pointer.strength > 0.01) {
+          const glowGrad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 260);
+          glowGrad.addColorStop(0, `rgba(45, 212, 191, ${0.12 * pointer.strength})`);
+          glowGrad.addColorStop(0.5, `rgba(167, 139, 250, ${0.05 * pointer.strength})`);
+          glowGrad.addColorStop(1, 'rgba(5, 8, 17, 0)');
+          ctx.fillStyle = glowGrad;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        const normX = (pointer.x / Math.max(width, 1)) - 0.5;
+        const normY = (pointer.y / Math.max(height, 1)) - 0.5;
+        const minDim = Math.min(width, height);
+
+        // 1) رسم الدوائر الهندسية المتداخلة مع مداراتها ونقاطها المضيئة
+        for (let i = 0; i < geometricRings.length; i++) {
+          const ring = geometricRings[i];
+          const cx = ring.rx * width + normX * ring.parallax + Math.sin(time * 0.00035 + ring.phase) * 14;
+          const cy = ring.ry * height + normY * ring.parallax + Math.cos(time * 0.00028 + ring.phase) * 12;
+          const r = ring.radiusRatio * minDim;
+          const angle = time * ring.speed + ring.phase;
+
+          // زيادة طفيفة في التوهج عند الاقتراب من المؤشر
+          const distCenter = Math.hypot(cx - pointer.x, cy - pointer.y);
+          const hoverBoost = pointer.strength * Math.max(0, 1 - distCenter / (r + 220)) * 0.12;
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(angle);
+
+          // الحلقة الرئيسية
+          ctx.beginPath();
+          if (ring.dashed) ctx.setLineDash([4, 9]);
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${ring.color}, ${ring.alpha + hoverBoost})`;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          // حلقة داخلية هندسية متحدة المركز
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.72, 0, Math.PI * 1.35);
+          ctx.strokeStyle = `rgba(${ring.color}, ${(ring.alpha + hoverBoost) * 0.55})`;
+          ctx.lineWidth = 0.75;
+          ctx.stroke();
+
+          // نقاط مضيئة تدور على المحيط
+          for (let o = 0; o < ring.orbits; o++) {
+            const oa = o * Math.PI + time * ring.speed * 1.8;
+            const ox = Math.cos(oa) * r;
+            const oy = Math.sin(oa) * r;
+
+            ctx.beginPath();
+            ctx.arc(ox, oy, 6.5, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${ring.color}, ${0.16 + hoverBoost * 0.6})`;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(ox, oy, 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${ring.color}, ${0.85})`;
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+
+        // 2) رسم أمواج الجسيمات المتوهجة
+        const isSmall = width < 640;
+        for (let l = 0; l < waveLayers.length; l++) {
+          const wave = waveLayers[l];
+          const count = isSmall ? Math.floor(wave.count * 0.65) : wave.count;
+          const pts = [];
+
+          for (let j = 0; j < count; j++) {
+            const ratio = j / (count - 1);
+            const x = -20 + ratio * (width + 40);
+            const primarySin = Math.sin(x * wave.freq + time * wave.speed + wave.phase) * wave.amp;
+            const harmonicSin = Math.cos(x * wave.freq * 1.85 - time * wave.speed * 0.7 + wave.phase) * (wave.amp * 0.34);
+            let y = wave.yBase * height + primarySin + harmonicSin;
+
+            // تفاعل الموجة مع المؤشر / اللمس (تأثير تموّج ورفع ناعم)
+            const dx = x - pointer.x;
+            const dy = y - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            let proximity = 0;
+
+            if (dist < 230 && pointer.strength > 0.01) {
+              proximity = (1 - dist / 230) * pointer.strength;
+              y -= Math.sin(proximity * Math.PI) * 34;
+            }
+
+            pts.push({ x, y, proximity });
+          }
+
+          // خط الموجة المتصل الناعم
+          ctx.beginPath();
+          for (let j = 0; j < pts.length; j++) {
+            const p = pts[j];
+            if (j === 0) {
+              ctx.moveTo(p.x, p.y);
+            } else {
+              const prev = pts[j - 1];
+              const midX = (prev.x + p.x) * 0.5;
+              const midY = (prev.y + p.y) * 0.5;
+              ctx.quadraticCurveTo(prev.x, prev.y, midX, midY);
+            }
+          }
+          ctx.strokeStyle = `rgba(${wave.color}, ${wave.lineAlpha})`;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          // رسم الجسيمات المتوهجة على طول الموجة
+          for (let j = 0; j < pts.length; j++) {
+            const p = pts[j];
+            const pulse = 0.65 + 0.35 * Math.sin(time * 0.002 + j * 0.6 + wave.phase);
+            const haloR = (wave.dotSize * 3.4) + p.proximity * 7.5;
+            const coreR = wave.dotSize * (0.85 + 0.25 * pulse) + p.proximity * 1.4;
+
+            // الهالة المتوهجة
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${wave.color}, ${(0.11 * pulse) + p.proximity * 0.24})`;
+            ctx.fill();
+
+            // قلب الجسيم المضيء
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, coreR, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${wave.color}, ${0.55 + 0.35 * pulse + p.proximity * 0.25})`;
+            ctx.fill();
+          }
+        }
+
+        // 3) جسيمات الغبار الضوئي الخفيف
+        for (let i = 0; i < dustParticles.length; i++) {
+          const d = dustParticles[i];
+          if (!prefersReducedMotion) {
+            d.x += d.vx;
+            d.y += d.vy;
+            if (d.x < 0) d.x = 1;
+            if (d.x > 1) d.x = 0;
+            if (d.y < 0) d.y = 1;
+            if (d.y > 1) d.y = 0;
+          }
+          const px = d.x * width + normX * 18;
+          const py = d.y * height + normY * 18;
+          const twinkle = 0.35 + 0.55 * Math.abs(Math.sin(time * 0.0012 + d.phase));
+
+          ctx.beginPath();
+          ctx.arc(px, py, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${d.color}, ${twinkle * 0.55})`;
+          ctx.fill();
+        }
+
+        if (!prefersReducedMotion) {
+          animId = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      animId = requestAnimationFrame(drawFrame);
+    })();
+
+    /* =========================================================================
+       2) منطق الأنشطة التفاعلية للحصة
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const state = {
+        completedSteps: new Set(),
+        scenarioIndex: 0,
+        scenarioAnswered: false,
+        scenariosDone: false,
+        quizIndex: 0,
+        quizScore: 0,
+        quizAnswered: false,
+        quizCompleted: false,
+        pledges: new Set(),
+        highContrast: false,
+      };
+
+      // الأكورديون (المفاهيم الأساسية)
+      document.querySelectorAll('.fold-toggle').forEach(button => {
+        button.addEventListener('click', () => {
+          const contentId = button.getAttribute('aria-controls');
+          const content = document.getElementById(contentId);
+          if (!content) return;
+          const isOpen = content.classList.toggle('open');
+          button.setAttribute('aria-expanded', String(isOpen));
+
+          const icon = button.querySelector('[data-lucide="chevron-down"]');
+          if (icon) {
+            icon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+          }
+        });
+      });
+
+      // خطة الأمان (الخطوات الـ 5)
+      const steps = [...document.querySelectorAll('.step-button')];
+      const planStatus = document.getElementById('plan-status');
+      const nextStepBtn = document.getElementById('next-step');
+      const showAllBtn = document.getElementById('show-all-steps');
+
+      function showStep(index) {
+        if (index < 0 || index >= steps.length) return;
+        const button = steps[index];
+        button.classList.remove('hidden');
+        button.classList.add('visible', 'completed');
+        state.completedSteps.add(index);
+
+        if (planStatus) {
+          planStatus.textContent = `الخطوة ${state.completedSteps.size} من 5 مكتملة`;
+        }
+        if (nextStepBtn && state.completedSteps.size === steps.length) {
+          nextStepBtn.disabled = true;
+          nextStepBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+      }
+
+      steps.forEach((button, idx) => {
+        button.addEventListener('click', () => showStep(idx));
+      });
+
+      if (nextStepBtn) {
+        nextStepBtn.addEventListener('click', () => {
+          const next = steps.findIndex((_, index) => !state.completedSteps.has(index));
+          if (next !== -1) showStep(next);
+        });
+      }
+
+      if (showAllBtn) {
+        showAllBtn.addEventListener('click', () => {
+          steps.forEach((_, index) => showStep(index));
+        });
+      }
+
+      // المواقف والقرارات
+      const scenarios = [...document.querySelectorAll('.scenario')];
+      const scenarioCounter = document.getElementById('scenario-counter');
+      const scenarioNext = document.getElementById('next-scenario');
+      const scenarioComplete = document.getElementById('scenario-complete');
+
+      function renderScenario() {
+        scenarios.forEach((scenario, index) => {
+          scenario.classList.toggle('active', index === state.scenarioIndex);
+        });
+        if (scenarioCounter) {
+          scenarioCounter.textContent = `الموقف ${state.scenarioIndex + 1} من ${scenarios.length}`;
+        }
+        if (scenarioNext) scenarioNext.classList.add('hidden');
+        state.scenarioAnswered = false;
+      }
+
+      scenarios.forEach((scenario) => {
+        scenario.querySelectorAll('.choice').forEach((button, optionIndex) => {
+          button.addEventListener('click', () => {
+            if (state.scenarioAnswered) return;
+            state.scenarioAnswered = true;
+            const correct = Number(scenario.dataset.correct);
+
+            scenario.querySelectorAll('.choice').forEach((choice, index) => {
+              choice.disabled = true;
+              if (index === correct) choice.classList.add('correct');
+              if (index === optionIndex && index !== correct) choice.classList.add('incorrect');
+            });
+
+            const feedback = scenario.querySelector('.feedback');
+            if (feedback) feedback.classList.add('show');
+            if (scenarioNext) scenarioNext.classList.remove('hidden');
+          });
+        });
+      });
+
+      if (scenarioNext) {
+        scenarioNext.addEventListener('click', () => {
+          if (state.scenarioIndex < scenarios.length - 1) {
+            state.scenarioIndex++;
+            renderScenario();
+          } else {
+            scenarioNext.classList.add('hidden');
+            if (scenarioComplete) scenarioComplete.classList.remove('hidden');
+            state.scenariosDone = true;
+          }
+        });
+      }
+
+      // اختبار الفهم (الكويز)
+      const questions = [...document.querySelectorAll('.question')];
+      const quizCounter = document.getElementById('quiz-counter');
+      const nextQuestion = document.getElementById('next-question');
+      const quizResult = document.getElementById('quiz-result');
+
+      function renderQuiz() {
+        questions.forEach((question, index) => {
+          question.classList.toggle('active', index === state.quizIndex);
+        });
+        if (quizCounter) {
+          quizCounter.textContent = `السؤال ${state.quizIndex + 1} من ${questions.length}`;
+        }
+        if (nextQuestion) nextQuestion.classList.add('hidden');
+        state.quizAnswered = false;
+      }
+
+      questions.forEach((question) => {
+        question.querySelectorAll('.choice').forEach((button, optionIndex) => {
+          button.addEventListener('click', () => {
+            if (state.quizAnswered) return;
+            state.quizAnswered = true;
+            const correct = Number(question.dataset.correct);
+
+            question.querySelectorAll('.choice').forEach((choice, index) => {
+              choice.disabled = true;
+              if (index === correct) choice.classList.add('correct');
+              if (index === optionIndex && index !== correct) choice.classList.add('incorrect');
+            });
+
+            if (optionIndex === correct) state.quizScore++;
+
+            const feedback = question.querySelector('.feedback');
+            if (feedback) feedback.classList.add('show');
+            if (nextQuestion) nextQuestion.classList.remove('hidden');
+          });
+        });
+      });
+
+      if (nextQuestion) {
+        nextQuestion.addEventListener('click', () => {
+          if (state.quizIndex < questions.length - 1) {
+            state.quizIndex++;
+            renderQuiz();
+            return;
+          }
+
+          state.quizCompleted = true;
+          questions[state.quizIndex].classList.remove('active');
+          nextQuestion.classList.add('hidden');
+          if (quizCounter) quizCounter.textContent = 'اكتمل الاختبار';
+          if (quizResult) quizResult.classList.remove('hidden');
+
+          const title = document.getElementById('result-title');
+          const score = document.getElementById('result-score');
+          const advice = document.getElementById('result-advice');
+
+          if (score) score.textContent = `نتيجتكِ: ${state.quizScore} من 5`;
+
+          if (title && advice) {
+            if (state.quizScore <= 2) {
+              title.textContent = 'بداية مشجعة! 🌱';
+              advice.textContent = 'راجعي المفاهيم وتذكري دائمًا أن طلب مساعدة الكبار وتوثيق الأدلة هما الدرع الأقوى.';
+            } else if (state.quizScore <= 4) {
+              title.textContent = 'أداء رائع ووعي جميل! ⭐';
+              advice.textContent = 'لديكِ فهم ممتاز لكيفية الحفاظ على أمانك وأمان زميلاتك في الصف والمدرسة.';
+            } else {
+              title.textContent = 'سفيرة الأمان المتميزة! 🏆';
+              advice.textContent = 'إجابات نموذجية! أنتِ نموذج يحتذى به في نشر روح الاحترام والمودة وكسر حلقة التنمر.';
+            }
+          }
+        });
+      }
+
+      function resetQuiz() {
+        state.quizIndex = 0;
+        state.quizScore = 0;
+        state.quizAnswered = false;
+        state.quizCompleted = false;
+        if (quizResult) quizResult.classList.add('hidden');
+        questions.forEach((question, index) => {
+          question.classList.toggle('active', index === 0);
+          const feedback = question.querySelector('.feedback');
+          if (feedback) feedback.classList.remove('show');
+          question.querySelectorAll('.choice').forEach(button => {
+            button.disabled = false;
+            button.classList.remove('correct', 'incorrect');
+          });
+        });
+        renderQuiz();
+      }
+
+      const retryBtn = document.getElementById('retry-btn');
+      if (retryBtn) retryBtn.addEventListener('click', resetQuiz);
+
+      // ميثاق الصف الآمن
+      const pledges = document.querySelectorAll('.pledge');
+      const charterMessage = document.getElementById('charter-message');
+
+      pledges.forEach((button, index) => {
+        button.addEventListener('click', () => {
+          const checked = button.classList.toggle('checked');
+          button.setAttribute('aria-pressed', String(checked));
+          if (checked) {
+            state.pledges.add(index);
+          } else {
+            state.pledges.delete(index);
+          }
+
+          if (charterMessage) {
+            charterMessage.classList.toggle('hidden', state.pledges.size !== 4);
+          }
+        });
+      });
+
+      // طباعة الميثاق
+      const printBtn = document.getElementById('print-btn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+      }
+
+      // أدوات التحكم والسبورة التفاعلية وسهولة القراءة
+      let currentBaseFontSize = 19;
+      const fontIncreaseBtn = document.getElementById('font-increase');
+      const fontDecreaseBtn = document.getElementById('font-decrease');
+
+      if (fontIncreaseBtn) {
+        fontIncreaseBtn.addEventListener('click', () => {
+          if (currentBaseFontSize < 32) {
+            currentBaseFontSize += 2;
+            document.documentElement.style.setProperty('--base-font-size', currentBaseFontSize + 'px');
+          }
+        });
+      }
+
+      if (fontDecreaseBtn) {
+        fontDecreaseBtn.addEventListener('click', () => {
+          if (currentBaseFontSize > 15) {
+            currentBaseFontSize -= 2;
+            document.documentElement.style.setProperty('--base-font-size', currentBaseFontSize + 'px');
+          }
+        });
+      }
+
+      const toggleContrastBtn = document.getElementById('toggle-contrast');
+      if (toggleContrastBtn) {
+        toggleContrastBtn.addEventListener('click', () => {
+          state.highContrast = !state.highContrast;
+          document.body.classList.toggle('high-contrast', state.highContrast);
+          toggleContrastBtn.classList.toggle('active', state.highContrast);
+        });
+      }
+
+      const toggleBoardBtn = document.getElementById('toggle-board-mode');
+      let isBoardMode = false;
+      if (toggleBoardBtn) {
+        toggleBoardBtn.addEventListener('click', () => {
+          isBoardMode = !isBoardMode;
+          document.body.classList.toggle('smartboard-mode', isBoardMode);
+          toggleBoardBtn.classList.toggle('active', isBoardMode);
+          const label = toggleBoardBtn.querySelector('.btn-label');
+          if (label) label.textContent = isBoardMode ? 'إلغاء' : 'سبورة';
+        });
+      }
+
+      const toggleFullscreenBtn = document.getElementById('toggle-fullscreen');
+      if (toggleFullscreenBtn) {
+        toggleFullscreenBtn.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+          const isFull = !!document.fullscreenElement;
+          toggleFullscreenBtn.classList.toggle('active', isFull);
+          const label = toggleFullscreenBtn.querySelector('.btn-label');
+          if (label) label.textContent = isFull ? 'تصغير' : 'ملء';
+          const icon = toggleFullscreenBtn.querySelector('i');
+          if (icon) {
+            icon.setAttribute('data-lucide', isFull ? 'minimize' : 'maximize');
+            if (window.lucide) lucide.createIcons();
+          }
+        });
+      }
+
+      // إعادة تشغيل الحصة بالكامل
+      function restartLesson() {
+        state.completedSteps.clear();
+        state.scenarioIndex = 0;
+        state.scenariosDone = false;
+        state.pledges.clear();
+
+        steps.forEach(step => {
+          step.classList.remove('visible', 'completed');
+          step.classList.add('hidden');
+        });
+        if (nextStepBtn) {
+          nextStepBtn.disabled = false;
+          nextStepBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+        if (planStatus) planStatus.textContent = 'الخطوة 0 من 5 مكتملة';
+
+        scenarios.forEach((scenario, index) => {
+          scenario.classList.toggle('active', index === 0);
+          const feedback = scenario.querySelector('.feedback');
+          if (feedback) feedback.classList.remove('show');
+          scenario.querySelectorAll('.choice').forEach(button => {
+            button.disabled = false;
+            button.classList.remove('correct', 'incorrect');
+          });
+        });
+        if (scenarioComplete) scenarioComplete.classList.add('hidden');
+        if (scenarioCounter) scenarioCounter.textContent = 'الموقف 1 من 3';
+        state.scenarioAnswered = false;
+
+        resetQuiz();
+
+        pledges.forEach(button => {
+          button.classList.remove('checked');
+          button.setAttribute('aria-pressed', 'false');
+        });
+        if (charterMessage) charterMessage.classList.add('hidden');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      const restartAllBtn = document.getElementById('restart-all');
+      const restartResultBtn = document.getElementById('restart-from-result');
+      const quickResetBtn = document.getElementById('quick-reset');
+
+      if (restartAllBtn) restartAllBtn.addEventListener('click', restartLesson);
+      if (restartResultBtn) restartResultBtn.addEventListener('click', restartLesson);
+      if (quickResetBtn) quickResetBtn.addEventListener('click', restartLesson);
+    });
+  </script>
+</body>
+</html>
